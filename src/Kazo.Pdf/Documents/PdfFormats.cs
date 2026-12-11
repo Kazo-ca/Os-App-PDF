@@ -23,7 +23,7 @@ public static class PdfFormats
     public static CraftDocumentFormats Formats { get; } = new(
     [
         // Default app (open and edit).
-        new(".pdf", "application/pdf", IsDefault: true, IsCopy: false),
+        new(".pdf", "application/pdf", IsDefault: true, IsCopy: false) { Icon = "icons/files/pdf.svg" },
 
     ]);
 
