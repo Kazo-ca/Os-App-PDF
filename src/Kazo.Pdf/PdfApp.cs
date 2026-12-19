@@ -44,7 +44,7 @@ public sealed class PdfApp : AppDefinition
 
     /// <inheritdoc />
     /// <remarks>The tag that publishes to the Kazo OS Store must be v + this version.</remarks>
-    public override string Version => "0.2.3";
+    public override string Version => "0.2.4";
 
     /// <inheritdoc />
     /// <remarks>
@@ -94,8 +94,11 @@ public sealed class PdfApp : AppDefinition
     /// <remarks>
     /// Sizes are the outer size of the OS window (title bar included): 1200 × 820 by default, room
     /// for PdfCraft's tool bar, a side panel and a page; at least PdfCraft's minimum plus the frame.
-    /// <c>CanChangeScreen = false</c> (Kazo OS ADR 0263, issue #2): moving the window to another
-    /// screen would reload PdfCraft's iframe and lose the open documents.
+    /// The window restarts to change screen (<see cref="WindowOptions.ScreenChange"/> is
+    /// <see cref="WindowScreenChange.Restart"/>, Kazo OS ADR 0295): another screen, or the computer's
+    /// desktop (ADR 0294), is another browser document, where PdfCraft's iframe would reload. Kazo OS
+    /// warns that unsaved work is lost, closes the app and starts it again there with its last
+    /// opened file. Needs Kazo OS 3.8.0.
     /// </remarks>
     public override WindowOptions? Window => new()
     {
@@ -103,7 +106,7 @@ public sealed class PdfApp : AppDefinition
         DefaultHeight = 820,
         MinWidth = ContentMinWidth + WindowChromeWidth,
         MinHeight = ContentMinHeight + WindowChromeHeight,
-        CanChangeScreen = false,
+        ScreenChange = WindowScreenChange.Restart,
     };
 
     // Borders and title bar of an OS window (the tallest title bar of the Kazo OS themes, 2.35rem).
