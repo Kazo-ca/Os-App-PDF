@@ -2,6 +2,11 @@
   "appId": "ca.kazo.pdf",
   "versions": [
     {
+      "version": "0.2.4",
+      "path": "0.2.4/ca.kazo.pdf-0.2.4.kazoapp",
+      "sha256": "8a4e404e1de6f64cb5075655eae4a7c4bb771d5467c1e26b08c85d46c26c8002"
+    },
+    {
       "version": "0.2.4-beta.1",
       "path": "0.2.4-beta.1/ca.kazo.pdf-0.2.4-beta.1.kazoapp",
       "sha256": "4440846058173ab484db33d98107104b952641c16c3286037dc3c826f0d38913"
